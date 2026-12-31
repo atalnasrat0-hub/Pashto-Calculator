@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماشین حساب - کندهارۍ پښتو</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <main class="app-wrapper">
+    <section class="calculator" aria-label="ماشین حساب">
+      <header class="calc-header">
+        <div>
+          <h1>ماشین حساب</h1>
+          <span class="badge">کندهارۍ پښتو</span>
+        </div>
+        <div class="header-controls">
+          <button id="theme-toggle" class="tool-btn" type="button" aria-label="د رنګ حالت بدلول">
+            روښانه
+          </button>
+          <button id="sound-toggle" class="tool-btn" type="button" aria-pressed="true" aria-label="غږ فعال یا بندول">
+            غږ: هو
+          </button>
+          <button id="numeral-toggle" class="tool-btn" type="button" aria-label="د عددونو ډول بدلول">
+            ۱۲۳
+          </button>
+          <button id="history-toggle" class="tool-btn" type="button" aria-expanded="false" aria-controls="history-panel">
+            تاریخچه
+          </button>
+        </div>
+      </header>
+
+      <div class="display-container" role="region" aria-live="polite">
+        <div id="expression" class="expression" dir="ltr"></div>
+        <div id="display" class="display" dir="ltr">0</div>
+        <div id="status-message" class="status-message">چمتو دی</div>
+      </div>
+
+      <section id="history-panel" class="history-panel" hidden aria-label="د حسابونو تاریخچه">
+        <div class="history-header">
+          <h2>وروستي حسابونه</h2>
+          <button id="clear-history" class="clear-history-btn" type="button">تاریخچه پاکول</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">تر اوسه کوم حساب نه دی شوی</li>
+        </ul>
+      </section>
+
+      <div class="keypad">
+        <button class="btn btn-action" data-action="clear" aria-label="ټول پاکول">پاک</button>
+        <button class="btn btn-action" data-action="delete" aria-label="شاته تګ">⌫</button>
+        <button class="btn btn-action" data-action="sign" aria-label="علامه بدلول">±</button>
+        <button class="btn btn-operator" data-operator="/" aria-label="وېشل">÷</button>
+
+        <button class="btn" data-number="7">7</button>
+        <button class="btn" data-number="8">8</button>
+        <button class="btn" data-number="9">9</button>
+        <button class="btn btn-operator" data-operator="*" aria-label="ضرب">×</button>
+
+        <button class="btn" data-number="4">4</button>
+        <button class="btn" data-number="5">5</button>
+        <button class="btn" data-number="6">6</button>
+        <button class="btn btn-operator" data-operator="-" aria-label="منفي">−</button>
+
+        <button class="btn" data-number="1">1</button>
+        <button class="btn" data-number="2">2</button>
+        <button class="btn" data-number="3">3</button>
+        <button class="btn btn-operator" data-operator="+" aria-label="جمع">+</button>
+
+        <button class="btn btn-action" data-action="sqrt" aria-label="جذر">√</button>
+        <button class="btn" data-number="0">0</button>
+        <button class="btn" data-number="." aria-label="عشاريه">.</button>
+        <button class="btn btn-equals" data-action="equals" aria-label="مساوي">=</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
